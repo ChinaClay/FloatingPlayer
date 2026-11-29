@@ -201,7 +201,7 @@ public class FloatingWindow {
                     float dy = event.getRawY() - initialTouchY;
 
                     if (isResizing) {
-                        // 简化缩放：右下角拖拽调整宽高
+                        // drag to adjust window
                         int newWidth = Math.max(200, initialWidth + (int) dx);
                         int newHeight = Math.max(150, initialHeight + (int) dy);
                         params.width = newWidth;
@@ -279,7 +279,10 @@ public class FloatingWindow {
         if (!isPrepared) return;
 
         if (isPlaying) {
-            mediaPlayer.pause();
+            try{
+                mediaPlayer.pause();
+            } catch (illegalStateException e){}
+            
             btnPlayPause.setText("\u25B6"); //code instead exactly emoji.
             controlBar.setVisibility(View.VISIBLE);
 			volumeBar.setVisibility(View.VISIBLE);
