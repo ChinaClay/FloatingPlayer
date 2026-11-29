@@ -60,8 +60,8 @@ public class FloatingService extends Service implements FloatingWindow.OnCloseLi
 
     @Override
     public void onClose(FloatingWindow window) {
-        windows.remove(window);
-        if (windows.isEmpty()) {
+        boolean wasTracked = windows.remove(window);
+        if (wasTracked && windows.isEmpty()) {
             stopSelf();
         }
     }

@@ -275,13 +275,13 @@ public class FloatingWindow {
 
         if (isPlaying) {
             mediaPlayer.pause();
-            btnPlayPause.setText("▶");
+            btnPlayPause.setText("\u25B6"); //code instead exactly emoji.
             controlBar.setVisibility(View.VISIBLE);
 			volumeBar.setVisibility(View.VISIBLE);
 			
         } else {
             mediaPlayer.start();
-            btnPlayPause.setText("⏸");
+            //btnPlayPause.setText("⏸");
 			controlBar.setVisibility(View.GONE); //不可见
 			volumeBar.setVisibility(View.GONE);
         }
