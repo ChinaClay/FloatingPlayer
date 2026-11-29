@@ -6,3 +6,7 @@ As you see, it is just for fun, and solved what I need.Most of code is generated
 Now, You could open multiple video player window by path_link or intent in another app like File Manager. You can get a better one, but you don't know what does commercial app will process your privacies.
 --2026.11.28 12:33 Author.
 
+newest release: FloatingPlayer_1.0-Debug_20261129140248.apk
+🕝 After I wasted a lot of time, a bug has been killed. Although it just needs a try-catch struct. :) FFFffffff
+And IBM Bob 2.3.0 did not work well.
+--2026.11.29 14:22 Author.
