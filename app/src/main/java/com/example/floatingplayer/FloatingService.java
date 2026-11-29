@@ -22,7 +22,6 @@ public class FloatingService extends Service implements FloatingWindow.OnCloseLi
 	
     private final List<FloatingWindow> windows = new ArrayList<>();
     private int offsetCounter = 0;
-
     @Override
     public void onCreate() {
         super.onCreate();
@@ -43,7 +42,7 @@ public class FloatingService extends Service implements FloatingWindow.OnCloseLi
         	    openWindow(uri);
         	}
     	}
-		return START_STICKY;
+		return START_NOT_STICKY;
 	}            
 
     private void openWindow(Uri videoUri) {
@@ -68,6 +67,8 @@ public class FloatingService extends Service implements FloatingWindow.OnCloseLi
 
     @Override
     public void onDestroy() {
+        // Iterate a snapshot; close() is now idempotent so the onClose callback
+        // won't loop back and trigger stopSelf() again.
         for (FloatingWindow w : new ArrayList<>(windows)) {
             w.close();
         }

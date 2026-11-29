@@ -50,6 +50,7 @@ public class FloatingWindow {
     private boolean isPlaying = false;
     private boolean isPrepared = false;
     private boolean seekBarDragging = false;
+    private boolean isClosed = false;
 
 	private float currentRotation = 0f;
 	private Button btnRotate;
@@ -65,6 +66,7 @@ public class FloatingWindow {
     private int initialWidth, initialHeight;
     private boolean isResizing = false;
     private long touchDownTime;
+
 
     public FloatingWindow(Context context, Uri videoUri, int x, int y,
                           int width, int height, OnCloseListener listener) {
@@ -126,6 +128,7 @@ public class FloatingWindow {
         	});
 
         	mediaPlayer.setOnErrorListener((mp, what, extra) -> {
+              
             	Toast.makeText(context, "播放器错误: " + what, Toast.LENGTH_SHORT).show();
             	close();
             	return true;
@@ -148,9 +151,11 @@ public class FloatingWindow {
 
     		@Override
     		public boolean onSurfaceTextureDestroyed(SurfaceTexture st) {
-        		mediaPlayer.setSurface(null);
-        		return true;
-   		}
+        		try {
+                    mediaPlayer.setSurface(null);
+                } catch (Exception ignored) {}
+                return true;
+   		    }
 		@Override
 		public void onSurfaceTextureUpdated(SurfaceTexture st) {}
 	});
@@ -309,18 +314,20 @@ public class FloatingWindow {
     }
 
     public void close() {
+        if (isClosed) return;
+        isClosed = true;
         handler.removeCallbacksAndMessages(null);
         try {
             if (mediaPlayer.isPlaying()) {
                 mediaPlayer.stop();
             }
         } catch (Exception ignored) {}
-        mediaPlayer.release();
-
         try {
             windowManager.removeView(rootView);
         } catch (Exception ignored) {}
-
+        try {
+            mediaPlayer.release();
+        } catch (Exception ignored) {}
         if (closeListener != null) {
             closeListener.onClose(this);
         }
